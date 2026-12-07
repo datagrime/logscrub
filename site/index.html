@@ -3,39 +3,43 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Local Log Scrubber</title>
+  <title>Logscrub</title>
   <link rel="stylesheet" href="/style.css">
   <script type="module" src="/app.js"></script>
 </head>
 <body>
   <main>
-    <header>
-      <span class="badge">LOCAL ONLY</span>
-      <h1>Log Scrubber</h1>
-      <p>Redact common secrets and personal data before sharing logs. Processing happens in this tab. Nothing is uploaded or saved by the app.</p>
+    <header class="intro">
+      <div>
+        <h1>Logscrub</h1>
+        <p>Redact sensitive data before sharing logs.</p>
+      </div>
+      <p class="privacy">Logs stay in this tab</p>
     </header>
-    <div class="editors">
-      <section aria-labelledby="input-label">
-        <label id="input-label" for="source">Original log</label>
-        <textarea id="source" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" translate="no" placeholder="Paste logs here…"></textarea>
-      </section>
-      <section aria-labelledby="output-label">
-        <label id="output-label" for="output">Redacted log</label>
-        <textarea id="output" spellcheck="false" autocomplete="off" translate="no" readonly placeholder="Redacted output appears here…"></textarea>
-      </section>
+    <div class="workspace">
+      <div class="editors">
+        <div class="editor">
+          <label for="source">Original log</label>
+          <textarea id="source" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" translate="no" placeholder="Paste logs here…"></textarea>
+        </div>
+        <div class="editor">
+          <label for="output">Scrubbed log</label>
+          <textarea id="output" spellcheck="false" autocomplete="off" translate="no" readonly placeholder="Redacted output appears here…"></textarea>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="scrub" class="primary" type="button" disabled>Scrub log</button>
+        <button id="copy" type="button" disabled>Copy result</button>
+        <button id="clear" class="quiet" type="button">Clear all</button>
+      </div>
     </div>
+    <p id="status" role="status"></p>
     <details>
       <summary>Custom redactions</summary>
       <label for="custom">Exact values, one per line (case-sensitive)</label>
-      <textarea id="custom" rows="3" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" translate="no" placeholder="Internal hostnames, names, or other known secrets"></textarea>
+      <textarea id="custom" rows="3" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" translate="no" placeholder="Internal hostnames, names, or other secrets"></textarea>
     </details>
-    <div class="actions">
-      <button id="scrub" type="button" disabled>Scrub log</button>
-      <button id="copy" type="button" disabled>Copy redacted log</button>
-      <button id="clear" type="button">Clear all</button>
-    </div>
-    <p id="status" role="status" aria-live="polite"></p>
-    <aside><strong>Review before sharing.</strong> Rules can miss sensitive values or redact harmless text. Use custom redactions for internal identifiers and other known values.</aside>
+    <footer>Review before sharing. Automatic redaction can miss sensitive values.</footer>
     <noscript>JavaScript is required for local redaction.</noscript>
   </main>
 </body>

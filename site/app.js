@@ -83,7 +83,7 @@ copy.addEventListener('click', async () => {
   if (!text) return;
   try {
     await navigator.clipboard.writeText(text);
-    if (output.value === text) status.textContent = 'Redacted log copied.';
+    if (output.value === text) status.textContent = 'Scrubbed log copied.';
   } catch {
     if (output.value !== text) return;
     output.focus();
