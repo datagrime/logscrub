@@ -1,0 +1,12 @@
+services:
+  scrubber:
+    build: .
+    ports:
+      - "127.0.0.1:${SCRUBBER_PORT:-8787}:8080"
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=16m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
